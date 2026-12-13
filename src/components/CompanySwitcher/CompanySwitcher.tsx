@@ -7,16 +7,14 @@ import { useCompanyStore } from '@/store/useCompanyStore';
 
 interface CompanySwitcherProps {
    companies: (ICompany & { role: string })[];
-   activeCompanyId: string;
 }
 
 export default function CompanySwitcher({
    companies,
-   activeCompanyId,
 }: CompanySwitcherProps) {
    const router = useRouter();
-   //const searchParams = useSearchParams();
-   const { setActiveCompanyId } = useCompanyStore();
+   
+   const { activeCompanyId,  setActiveCompanyId } = useCompanyStore();
    const [isOpen, setIsOpen] = useState(false);
 
    // Sync the URL-provided activeCompanyId into the Zustand store on mount or change

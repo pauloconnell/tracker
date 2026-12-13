@@ -1,4 +1,5 @@
 import CompanySwitcher from '@/components/CompanySwitcher/CompanySwitcher';
+import DashboardLink from '@/components/Buttons/DashboardLink';
 import { getUserCompanies } from '@/lib/db/companyContext';
 import '@/models/Company';
 import type { ICompany } from '@/types/ICompany';
@@ -10,9 +11,7 @@ export default async function Home() {
    const session = await auth0.getSession();
 
    const isLoggedIn = !!session?.user;
-   let href = session?.user
-      ? '/protectedPages/dashboard'
-      : '/auth/login?screen_hint=signup';
+   let href =  '/auth/login?screen_hint=signup';
    let companies: (ICompany & { role: string })[] = [];
    let activeCompanyId = '';
 
@@ -51,14 +50,14 @@ export default async function Home() {
                   </p>
 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                     <a href={href} className="btn-cta">
-                        {isLoggedIn ? 'Go to Dashboard' : 'Get Started Free'}
-                     </a>
+                     {isLoggedIn
+                        ? <DashboardLink fallbackCompanyId={companies[0]?._id ?? ''} />
+                        : <a href='/auth/login?screen_hint=signup' className="btn-cta">Get Started Free</a>
+                     }
                      {isLoggedIn && (companies.length > 1) && (
                         <div className="w-full sm:w-auto">
                            <CompanySwitcher
                               companies={companies}
-                              activeCompanyId={activeCompanyId}
                            />
                         </div>
                      )}
@@ -161,9 +160,10 @@ export default async function Home() {
                <p className="text-lg text-primary-100 mb-8">
                   Join sucessful fleet managers who trust mainTracker to keep their vehicles in top condition.
                </p>
-               <a href={href} className="btn-cta">
-                  {isLoggedIn ? 'Open Dashboard' : 'Start Your Free Account'}
-               </a>
+               {isLoggedIn
+                  ? <DashboardLink fallbackCompanyId={companies[0]?._id ?? ''} />
+                  : <a href={href} className="btn-cta">Start Your Free Account</a>
+               }
             </div>
          </section>
 
