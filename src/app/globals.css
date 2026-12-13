@@ -176,4 +176,16 @@ input:disabled, textarea:disabled, select:disabled {
   .wo-card {
     @apply block p-4 bg-white border border-secondary-200 rounded-xl shadow-sm hover:border-primary-500 hover:shadow-md transition-all duration-200 relative overflow-hidden cursor-pointer;
   }
+
+  .page-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .feature-card {
+    @apply bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 p-8 border border-secondary-100;
+  }
+
+  .feature-icon {
+    @apply flex items-center justify-center w-12 h-12 bg-primary-100 rounded-lg mb-6;
+  }
 }

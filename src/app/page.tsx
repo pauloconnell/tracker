@@ -37,7 +37,7 @@ export default async function Home() {
 
          {/* Hero Section */}
          <section className="bg-gradient-to-br from-primary-900 via-primary-950 to-secondary-950 py-20 sm:py-32">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="page-container">
                <div className="text-center mb-12 sm:mb-16">
                   <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6">
                      Track Your Vehicle Maintenance
@@ -51,10 +51,7 @@ export default async function Home() {
                   </p>
 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                     <a
-                        href={href}
-                        className="inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-lg border border-blue-600 shadow-lg hover:bg-white hover:text-black transition-colors duration-200"
-                     >
+                     <a href={href} className="btn-cta">
                         {isLoggedIn ? 'Go to Dashboard' : 'Get Started Free'}
                      </a>
                      {isLoggedIn && (companies.length > 1) && (
@@ -66,10 +63,7 @@ export default async function Home() {
                         </div>
                      )}
                      {isLoggedIn && (
-                        <a
-                           href="/setup-company"
-                           className="inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-lg border border-blue-600 shadow-lg hover:bg-white hover:text-black transition-colors duration-200"
-                        >
+                        <a href="/setup-company" className="btn-cta">
                            Create New Fleet
                         </a>
                      )}
@@ -89,7 +83,7 @@ export default async function Home() {
 
          {/* Features Section */}
          <section className="py-20 sm:py-32 bg-secondary-50">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="page-container">
                <div className="text-center mb-16">
                   <h2 className="text-3xl sm:text-4xl font-bold text-secondary-900 mb-4">
                      Why Choose mainTracker?
@@ -101,8 +95,8 @@ export default async function Home() {
 
                <div className="grid md:grid-cols-3 gap-8">
                   {/* Feature 1 */}
-                  <div className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 p-8 border border-secondary-100">
-                     <div className="flex items-center justify-center w-12 h-12 bg-primary-100 rounded-lg mb-6">
+                  <div className="feature-card">
+                     <div className="feature-icon">
                         <span className="text-2xl">🔔</span>
                      </div>
                      <h3 className="text-xl font-bold text-secondary-900 mb-3">Smart Reminders</h3>
@@ -112,8 +106,8 @@ export default async function Home() {
                   </div>
 
                   {/* Feature 2 */}
-                  <div className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 p-8 border border-secondary-100">
-                     <div className="flex items-center justify-center w-12 h-12 bg-primary-100 rounded-lg mb-6">
+                  <div className="feature-card">
+                     <div className="feature-icon">
                         <span className="text-2xl">📋</span>
                      </div>
                      <h3 className="text-xl font-bold text-secondary-900 mb-3">Complete Service History</h3>
@@ -123,8 +117,8 @@ export default async function Home() {
                   </div>
 
                   {/* Feature 3 */}
-                  <div className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 p-8 border border-secondary-100">
-                     <div className="flex items-center justify-center w-12 h-12 bg-primary-100 rounded-lg mb-6">
+                  <div className="feature-card">
+                     <div className="feature-icon">
                         <span className="text-2xl">🚗</span>
                      </div>
                      <h3 className="text-xl font-bold text-secondary-900 mb-3">Multi-Vehicle Support</h3>
@@ -138,7 +132,7 @@ export default async function Home() {
 
          {/* Image Gallery Section */}
          <section className="py-20 sm:py-32 bg-white">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="page-container">
                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
                      <img
@@ -160,17 +154,14 @@ export default async function Home() {
 
          {/* CTA Section */}
          <section className="bg-gradient-to-r from-primary-600 to-primary-700 py-20 sm:py-32">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="page-container text-center">
                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
                   Ready to streamline your maintenance?
                </h2>
                <p className="text-lg text-primary-100 mb-8">
-                  Join thousands of fleet managers who trust mainTracker to keep their vehicles in top condition.
+                  Join sucessful fleet managers who trust mainTracker to keep their vehicles in top condition.
                </p>
-               <a
-                  href={href}
-                  className="inline-flex items-center justify-center px-8 py-4 bg-white text-primary-600 font-bold rounded-lg border border-white hover:bg-primary-600 hover:text-white transition-colors duration-200 shadow-lg hover:shadow-xl"
-               >
+               <a href={href} className="btn-cta">
                   {isLoggedIn ? 'Open Dashboard' : 'Start Your Free Account'}
                </a>
             </div>
@@ -178,7 +169,7 @@ export default async function Home() {
 
          {/* Footer */}
          <footer className="bg-secondary-900 text-secondary-300 py-12">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="page-container">
                <div className="flex flex-col sm:flex-row items-center justify-between">
                   <div className="mb-6 sm:mb-0">
                      <span className="text-2xl font-bold text-white">mainTracker</span>
