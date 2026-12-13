@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getServiceHistory } from '@/lib/db/serviceRecords';
 import { getVehicleById } from '@/lib/db/vehicles';
 import ServiceDue from '@/components/ServiceDue/ServiceDue';
+import UpcomingService from '@/components/ServiceDue/UpcomingService';
 
 interface Props {
    params: Promise<{ companyId: string; vehicleId: string }>;
@@ -88,6 +89,12 @@ export default async function VehiclePage({ params }: Props) {
                   ))}
                </div>
             )}
+         </section>
+
+         {/* Upcoming Service */}
+         <section className="flex flex-col gap-6 mt-8">
+            <h2 className="text-2xl font-semibold">Upcoming Service (not yet due) </h2>
+            <UpcomingService companyId={companyId} vehicleId={vehicleId} />
          </section>
       </div>
    );

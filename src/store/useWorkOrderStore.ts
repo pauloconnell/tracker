@@ -15,6 +15,7 @@ interface WorkOrderState {
    // Derived selectors
    getWorkOrdersForVehicle: (vehicleId: string) => IWorkOrder[];
    getUpcomingWorkOrders: () => IWorkOrder[];
+   getNotYetDueWorkOrders: (vehicleId?: string) => IWorkOrder[];
    updateWorkOrderInStore: (wo: IWorkOrder) => void;
    reorderWorkOrders: (id: string, newPriority: number) => void;
 }
@@ -86,6 +87,19 @@ export const useWorkOrderStore = create<WorkOrderState>((set, get) => ({
          const isDueSoon = dueDate ? (dueDate >= now && dueDate <= twoWeeksFromNow) : false;
          const kmSoon = dueKM != null && wo.mileage != null && (Number(dueKM) - Number(wo.mileage) <= 100);
          return isOverdue || isDueSoon || kmSoon;
+      });
+   },
+
+   getNotYetDueWorkOrders: (vehicleId?: string) => {
+      const now = new Date();
+      const twoWeeksFromNow = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
+      return get().workOrders.filter((wo) => {
+         if (vehicleId && wo.vehicleId !== vehicleId) return false;
+         const dueDate = wo.serviceDueDate ? new Date(wo.serviceDueDate) : null;
+         const dueKM = wo.serviceDueKM;
+         const isFuture = dueDate ? dueDate > twoWeeksFromNow : !dueKM;
+         const kmFine = !dueKM || wo.mileage == null || (Number(dueKM) - Number(wo.mileage) > 100);
+         return isFuture && kmFine;
       });
    },
 
